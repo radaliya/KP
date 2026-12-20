@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Управленческий учёт и бизнес-план</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #eeeaff, #faf9ff 800px);
+    color: #201b42;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    gap: 15px;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #916cff, #5030ce);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: white;
+}
+
+.nav-button {
+    text-decoration: none;
+    color: #5431c5;
+    border: 1px solid #c9bdf1;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 60px;
+    border-radius: 32px;
+    color: white;
+    background:
+        radial-gradient(
+            ellipse at 95% 100%,
+            #9867ff,
+            transparent 58%
+        ),
+        linear-gradient(120deg, #171132, #39227c);
+    overflow: hidden;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffc49c;
+}
+
+h1 {
+    font-size: clamp(32px, 4.5vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -1.8px;
+    margin: 24px 0;
+}
+
+h1 span {
+    color: #ffc49c;
+}
+
+.hero p {
+    color: #e6dfff;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.primary-button {
+    display: inline-block;
+    background: #ffc49c;
+    color: #291b4c;
+    padding: 17px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background: #ffdbc1;
+    transform: translateY(-3px);
+}
+
+.hero-card {
+    border: 1px solid #ffffff40;
+    background: #ffffff12;
+    border-radius: 25px;
+    padding: 30px;
+    backdrop-filter: blur(12px);
+}
+
+.hero-price {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 12px 0;
+}
+
+.hero-card p {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.chart {
+    width: 100%;
+    margin-top: 20px;
+    display: block;
+}
+
+.section {
+    margin-top: 75px;
+}
+
+.section-label {
+    color: #7044dc;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+    margin: 10px 0 20px;
+}
+
+.subtitle {
+    color: #68637d;
+    font-size: 17px;
+    max-width: 750px;
+    margin-bottom: 28px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid #e8e2f5;
+    box-shadow: 0 12px 35px #27145908;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #bca9ff;
+    box-shadow: 0 18px 40px #4523a512;
+}
+
+.badge {
+    display: inline-block;
+    background: #f0ebff;
+    color: #6841cf;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 20px 0 15px;
+    letter-spacing: -0.5px;
+}
+
+.card p {
+    color: #68637d;
+}
+
+.card ul {
+    list-style: none;
+    margin: 22px 0;
+}
+
+.card li {
+    position: relative;
+    padding-left: 27px;
+    margin: 12px 0;
+}
+
+.card li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #7845e5;
+    font-weight: bold;
+}
+
+.card-price {
+    border-top: 1px solid #eee8f8;
+    padding-top: 20px;
+    font-size: 29px;
+    font-weight: 700;
+    color: #5932c8;
+}
+
+.price-note {
+    font-size: 14px;
+    color: #726c88;
+    font-weight: 400;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.benefit {
+    background: #eee9ff;
+    border-radius: 22px;
+    padding: 28px;
+}
+
+.benefit:nth-child(2) {
+    background: #ffede1;
+}
+
+.benefit:nth-child(3) {
+    background: #e6f4f1;
+}
+
+.benefit h3 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.benefit p {
+    color: #56516d;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.step {
+    border-top: 2px solid #cbbcf8;
+    padding-top: 20px;
+}
+
+.step-number {
+    font-size: 32px;
+    color: #7848dc;
+    font-weight: 700;
+}
+
+.step h3 {
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.step p {
+    color: #68637d;
+}
+
+.calculator {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.calc-form {
+    background: white;
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid #e7e0f5;
+}
+
+.group-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.service {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.service:hover {
+    background: #f6f3ff;
+}
+
+.service:has(input:checked) {
+    background: #f3efff;
+    color: #5330bb;
+}
+
+.service span {
+    flex: 1;
+    min-width: 0;
+}
+
+.service strong {
+    white-space: nowrap;
+    font-size: 15px;
+}
+
+input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+    accent-color: #7040df;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+input[type="number"] {
+    width: 85px;
+    padding: 10px;
+    border: 1px solid #d5caed;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.hours {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e9e3f4;
+    margin: 20px 0;
+}
+
+.note {
+    margin-top: 18px;
+    color: #706985;
+    font-size: 14px;
+}
+
+.result {
+    background: linear-gradient(145deg, #25184e, #5431af);
+    color: white;
+    padding: 32px;
+    border-radius: 24px;
+    position: sticky;
+    top: 20px;
+    box-shadow: 0 20px 45px #39217a20;
+}
+
+.result h3 {
+    margin-top: 0;
+}
+
+.result hr {
+    border-color: #ffffff30;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 15px 0;
+    font-size: 15px;
+}
+
+.result-row strong {
+    white-space: nowrap;
+}
+
+.discount {
+    color: #bceecf;
+}
+
+.total-label {
+    font-size: 16px;
+    color: #e1d7ff;
+}
+
+.total {
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 700;
+    color: #ffc49c;
+    margin: 5px 0 15px;
+    letter-spacing: -1px;
+}
+
+.result p {
+    font-size: 14px;
+    color: #e3dcff;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    width: 100%;
+    padding: 17px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.25s;
+    font-family: inherit;
+}
+
+.copy-button {
+    background: #ffc49c;
+    color: #291b4c;
+}
+
+.copy-button:hover {
+    background: #ffdbbf;
+}
+
+.share-button {
+    background: #ffffff18;
+    color: white;
+    border: 1px solid #ffffff40;
+}
+
+.share-button:hover {
+    background: #ffffff30;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#status {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #d6ffdf;
+}
+
+textarea {
+    width: 100%;
+    height: 180px;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 15px;
+    font-family: inherit;
+}
+
+.faq details {
+    background: white;
+    border: 1px solid #e8e1f4;
+    padding: 22px;
+    border-radius: 16px;
+    margin: 12px 0;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.faq p {
+    margin-top: 14px;
+    color: #68637d;
+}
+
+.final-block {
+    margin-top: 70px;
+    padding: 50px 30px;
+    text-align: center;
+    border-radius: 28px;
+    background: linear-gradient(120deg, #39227c, #7745db);
+    color: white;
+}
+
+.final-block p {
+    margin: 15px auto 25px;
+    max-width: 650px;
+    color: #e6ddff;
+}
+
+footer {
+    padding: 35px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: #706985;
+    font-size: 14px;
+}
+
+footer a {
+    color: #5932c8;
+}
+
+:focus-visible {
+    outline: 3px solid #f49c63;
+    outline-offset: 4px;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 35px;
+        gap: 30px;
+    }
+
+    .cards,
+    .benefits,
+    .steps,
+    .calculator {
+        grid-template-columns: 1fr;
+    }
+
+    .result {
+        position: static;
+    }
+
+    .chart {
+        max-height: 150px;
+    }
+
+    .section {
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    header {
+        padding: 20px 0;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .nav-button {
+        font-size: 12px;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    .hero {
+        padding: 24px;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 30px;
+        letter-spacing: -1px;
+        overflow-wrap: anywhere;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero-card,
+    .card,
+    .result {
+        padding: 22px;
+    }
+
+    .calc-form {
+        padding: 15px;
+    }
+
+    .service {
+        gap: 8px;
+        padding: 14px 5px;
+        font-size: 14px;
+        flex-wrap: wrap;
+    }
+
+    .service span {
+        min-width: 110px;
+    }
+
+    .service strong {
+        font-size: 13px;
+    }
+
+    .result-row {
+        font-size: 14px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header a,
+    .primary-button,
+    .calc-form,
+    button,
+    .final-block,
+    footer,
+    .chart,
+    textarea {
+        display: none;
+    }
+
+    .hero,
+    .hero-card,
+    .result {
+        background: white;
+        color: black;
+        box-shadow: none;
+        padding: 15px;
+    }
+
+    .hero p,
+    .hero-card p,
+    .result p,
+    .total,
+    .total-label,
+    .discount,
+    .eyebrow,
+    h1 span {
+        color: black;
+    }
+
+    .calculator {
+        display: block;
+    }
+
+    .result {
+        position: static;
+    }
+
+    .card,
+    .result,
+    .step {
+        break-inside: avoid;
+    }
+
+    .section {
+        margin-top: 30px;
+    }
+
+    h2 {
+        break-after: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">₽</div>
+        Финансовый консалтинг
+    </div>
+
+    <a class="nav-button" href="#calculator">
+        Рассчитать стоимость
+    </a>
+</header>
+
+<section class="hero">
+
+    <div>
+        <div class="eyebrow">
+            Коммерческое предложение
+        </div>
+
+        <h1>
+            Управленческий учёт
+            <br>
+            <span>и бизнес-план</span>
+        </h1>
+
+        <p>
+            Узнайте, сколько действительно зарабатывает
+            ваш бизнес, куда уходят деньги и какие
+            возможности есть для роста.
+        </p>
+
+        <a class="primary-button" href="#calculator">
+            Рассчитать стоимость
+        </a>
+    </div>
+
+    <div class="hero-card">
+
+        <div class="eyebrow">
+            Стоимость двух проектов
+        </div>
+
+        <div class="hero-price" id="heroPrice"></div>
+
+        <p>Без НДС</p>
+
+        <p id="heroVat"></p>
+
+        <svg class="chart"
+             viewBox="0 0 380 190"
+             aria-hidden="true">
+
+            <defs>
+                <linearGradient id="gradient"
+                                x1="0" y1="0"
+                                x2="0" y2="1">
+                    <stop offset="0%"
+                          stop-color="#ffc49c"
+                          stop-opacity=".5"/>
+                    <stop offset="100%"
+                          stop-color="#ffc49c"
+                          stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+
+            <path
+                d="M0 45H380 M0 90H380 M0 135H380
+                   M55 0V190 M145 0V190
+                   M235 0V190 M325 0V190"
+                stroke="white"
+                opacity=".13"/>
+
+            <path
+                d="M0 158 Q35 155 66 124
+                   T134 107 T204 81 T280 59
+                   T360 17 V190 H0 Z"
+                fill="url(#gradient)"/>
+
+            <path
+                d="M0 158 Q35 155 66 124
+                   T134 107 T204 81 T280 59 T360 17"
+                stroke="#ffc49c"
+                stroke-width="4"
+                fill="none"/>
+
+            <path
+                d="M0 158 Q75 146 136 136
+                   T260 108 T380 86"
+                stroke="#ded5ff"
+                stroke-width="2"
+                stroke-dasharray="6 6"
+                fill="none"/>
+
+            <circle cx="360" cy="17" r="15"
+                    fill="#ffc49c" opacity=".25"/>
+
+            <circle cx="360" cy="17" r="6"
+                    fill="#ffc49c"/>
+        </svg>
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="section-label">
+        Ценность для вашего бизнеса
+    </div>
+
+    <h2>Какие задачи вы решите</h2>
+
+    <div class="benefits">
+
+        <div class="benefit">
+            <h3>Контроль прибыли</h3>
+            <p>
+                Увидите реальную прибыль компании
+                и сможете оценить рентабельность
+                отдельных направлений.
+            </p>
+        </div>
+
+        <div class="benefit">
+            <h3>Управление деньгами</h3>
+            <p>
+                Сможете заранее оценивать нехватку
+                денежных средств и планировать
+                обязательные платежи.
+            </p>
+        </div>
+
+        <div class="benefit">
+            <h3>Обоснованные решения</h3>
+            <p>
+                Сравните сценарии развития бизнеса,
+                оцените инвестиции и сроки
+                окупаемости вложений.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="section-label">
+        Состав предложения
+    </div>
+
+    <h2>Что вы получите</h2>
+
+    <p class="subtitle">
+        Вы можете выбрать отдельный проект
+        или комплексную работу с финансами бизнеса.
+    </p>
+
+    <div class="cards">
+
+        <article class="card">
+
+            <span class="badge">
+                Финансовая система
+            </span>
+
+            <h3>Постановка управленческого учёта</h3>
+
+            <p>
+                Настроим систему финансовой отчётности,
+                которую вы сможете использовать
+                для управления компанией.
+            </p>
+
+            <ul>
+                <li>Анализ действующей системы учёта</li>
+                <li>Разработка структуры доходов и расходов</li>
+                <li>Отчёт о прибылях и убытках</li>
+                <li>Отчёт о движении денежных средств</li>
+                <li>Управленческий баланс</li>
+                <li>Инструкция по закрытию месяца</li>
+                <li>Обучение работе с отчётностью</li>
+            </ul>
+
+            <div class="card-price" id="accountingPrice"></div>
+            <div class="price-note">
+                За проект, без НДС
+            </div>
+
+        </article>
+
+        <article class="card">
+
+            <span class="badge">
+                Стратегия развития
+            </span>
+
+            <h3>Разработка бизнес-плана</h3>
+
+            <p>
+                Подготовим финансовую модель и план
+                развития с учётом особенностей
+                вашего бизнеса.
+            </p>
+
+            <ul>
+                <li>Описание бизнес-модели</li>
+                <li>Планирование выручки и расходов</li>
+                <li>Расчёт необходимых инвестиций</li>
+                <li>Определение точки безубыточности</li>
+                <li>Расчёт срока окупаемости</li>
+                <li>Три сценария развития бизнеса</li>
+                <li>Редактируемая финансовая модель</li>
+            </ul>
+
+            <div class="card-price" id="businessPrice"></div>
+            <div class="price-note">
+                За проект, без НДС
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="section-label">
+        Процесс сотрудничества
+    </div>
+
+    <h2>Как будет проходить работа</h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>Знакомство и диагностика</h3>
+            <p>
+                Обсудим ваши цели, особенности бизнеса
+                и текущую ситуацию. Согласуем перечень
+                работ и сроки.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>Разработка решения</h3>
+            <p>
+                Соберём исходные данные, проверим
+                показатели и подготовим финансовые
+                отчёты или бизнес-план.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>Передача результатов</h3>
+            <p>
+                Проведём встречу, разберём расчёты
+                и покажем, как самостоятельно
+                пользоваться готовыми инструментами.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="calculator">
+
+    <div class="section-label">
+        Индивидуальный расчёт
+    </div>
+
+    <h2>Рассчитайте стоимость услуг</h2>
+
+    <p class="subtitle">
+        Выберите необходимые услуги.
+        Стоимость пересчитается автоматически.
+        Все базовые цены указаны без НДС.
+    </p>
+
+    <div class="calculator">
+
+        <div class="calc-form" id="calcForm">
+
+            <div class="group-title">
+                Основные услуги
+            </div>
+
+            <label class="service">
+                <input type="checkbox" id="accounting" checked>
+                <span>Управленческий учёт</span>
+                <strong id="price1"></strong>
+            </label>
+
+            <label class="service">
+                <input type="checkbox" id="business" checked>
+                <span>Бизнес-план</span>
+                <strong id="price2"></strong>
+            </label>
+
+            <hr>
+
+            <div class="group-title">
+                Дополнительные услуги
+            </div>
+
+            <label class="service">
+                <input type="checkbox" id="report">
+                <span>Управленческая отчётность</span>
+                <strong id="price3"></strong>
+            </label>
+
+            <label class="service">
+                <input type="checkbox" id="calendar">
+                <span>Платёжный календарь</span>
+                <strong id="price4"></strong>
+            </label>
+
+            <label class="service">
+                <input type="checkbox" id="consult">
+                <span>Консультация финансиста</span>
+                <strong id="price5"></strong>
+            </label>
+
+            <label class="hours">
+                Количество часов
+                <input type="number"
+                       id="hours"
+                       value="1"
+                       min="1"
+                       max="999"
+                       step="1"
+                       disabled>
+            </label>
+
+            <hr>
+
+            <div class="group-title">
+                Условия сотрудничества
+            </div>
+
+            <label class="service">
+                <input type="checkbox" id="urgent">
+                <span>Срочное выполнение</span>
+                <strong>+30%</strong>
+            </label>
+
+            <label class="service">
+                <input type="checkbox" id="package">
+                <span>Сопровождение на 6 месяцев</span>
+                <strong>−10%</strong>
+            </label>
+
+            <label class="service">
+                <input type="checkbox" id="vat">
+                <span>Добавить НДС</span>
+                <strong>22%</strong>
+            </label>
+
+            <div class="note">
+                При выборе трёх и более услуг
+                предоставляется скидка 5%.
+                При оформлении сопровождения на шесть
+                месяцев действует скидка 10%.
+                Скидки не суммируются.
+                Применяется наиболее выгодная.
+            </div>
+
+            <div class="note">
+                Для подключения пакета на шесть месяцев
+                выберите отчётность или платёжный календарь.
+                Разовые проекты оплачиваются один раз.
+            </div>
+
+        </div>
+
+        <aside class="result" aria-live="polite">
+
+            <h3>Ваш расчёт</h3>
+
+            <div id="resultLines"></div>
+
+            <hr>
+
+            <div class="total-label" id="totalLabel">
+                Итого без НДС
+            </div>
+
+            <div class="total" id="total">
+                —
+            </div>
+
+            <p>
+                Скопируйте расчёт и отправьте его
+                в ответ на коммерческое предложение.
+                Мы согласуем детали и дату начала работы.
+            </p>
+
+            <button type="button"
+                    class="copy-button"
+                    id="copyButton">
+                Скопировать расчёт
+            </button>
+
+            <button type="button"
+                    class="share-button"
+                    id="shareButton">
+                Поделиться расчётом
+            </button>
+
+            <button type="button"
+                    class="share-button"
+                    onclick="window.print()">
+                Сохранить в PDF
+            </button>
+
+            <div id="status"></div>
+
+            <textarea id="fallback"
+                      aria-label="Текст расчёта"
+                      readonly
+                      hidden></textarea>
+
+        </aside>
+
+    </div>
+</section>
+
+<section class="section faq">
+
+    <div class="section-label">
+        Частые вопросы
+    </div>
+
+    <h2>Что важно знать до начала работы</h2>
+
+    <details>
+        <summary>
+            Можно ли заказать только одну услугу?
+        </summary>
+        <p>
+            Да, вы можете заказать постановку
+            управленческого учёта или разработку
+            бизнес-плана отдельно.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            Какие данные необходимо подготовить?
+        </summary>
+        <p>
+            Обычно требуются сведения о доходах,
+            расходах, движении денежных средств,
+            обязательствах и планах развития.
+            Точный перечень согласуем после знакомства
+            с вашим бизнесом.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            Сколько времени занимает работа?
+        </summary>
+        <p>
+            Срок зависит от объёма информации,
+            количества направлений и состояния
+            исходных данных. Согласуем его до начала проекта.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            Включён ли НДС в стоимость?
+        </summary>
+        <p>
+            Базовые цены указаны без НДС.
+            В калькуляторе вы можете добавить НДС 22%
+            и увидеть итоговую сумму.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            Можно ли продолжить сотрудничество?
+        </summary>
+        <p>
+            Да, после завершения проекта вы можете
+            выбрать ежемесячную управленческую отчётность,
+            ведение платёжного календаря или консультации.
+        </p>
+    </details>
+
+</section>
+
+<section class="final-block">
+
+    <h2>Принимайте решения на основе цифр</h2>
+
+    <p>
+        Начните с выбора задач, которые необходимо
+        решить вашему бизнесу. Подготовьте свой расчёт,
+        чтобы обсудить дальнейшие шаги.
+    </p>
+
+    <a href="#calculator" class="primary-button">
+        Подобрать услуги
+    </a>
+
+</section>
+
+<footer>
+    <div>Финансовый консалтинг</div>
+
+    <!-- Здесь можно добавить телефон или Telegram -->
+
+    <a href="#" onclick="window.print(); return false;">
+        Распечатать предложение
+    </a>
+</footer>
+
+</div>
+
+<script>
+
+// Цены из прайса услуг
+
+const prices = {
+    accounting: 50000,
+    business: 50000,
+    report: 5000,
+    calendar: 6000,
+    consult: 5000
+};
+
+// Правила расчёта
+
+const VAT_RATE = 0.22;
+const URGENT_RATE = 0.30;
+const DISCOUNT_RATE = 0.05;
+const PACKAGE_RATE = 0.10;
+
+const get = id => document.getElementById(id);
+
+function money(value) {
+    return new Intl.NumberFormat("ru-RU", {
+        maximumFractionDigits: 2
+    }).format(value) + "\u00A0₽";
+}
+
+function checked(id) {
+    return get(id).checked;
+}
+
+// Вывод стоимости услуг на странице
+
+const basePrice = prices.accounting + prices.business;
+
+get("heroPrice").textContent = money(basePrice);
+
+get("heroVat").textContent =
+    money(basePrice * (1 + VAT_RATE)) + " с НДС 22%";
+
+get("accountingPrice").textContent =
+    money(prices.accounting);
+
+get("businessPrice").textContent =
+    money(prices.business);
+
+get("price1").textContent = money(prices.accounting);
+get("price2").textContent = money(prices.business);
+
+get("price3").textContent =
+    money(prices.report) + "/мес.";
+
+get("price4").textContent =
+    money(prices.calendar) + "/мес.";
+
+get("price5").textContent =
+    money(prices.consult) + "/час";
+
+let calculationText = "";
+
+function calculate() {
+
+    const rows = [];
+
+    let subtotal = 0;
+    let serviceCount = 0;
+
+    get("status").textContent = "";
+    get("fallback").hidden = true;
+
+    get("hours").disabled = !checked("consult");
+
+    const hasMonthlyServices =
+        checked("report") || checked("calendar");
+
+    get("package").disabled = !hasMonthlyServices;
+
+    if (!hasMonthlyServices) {
+        get("package").checked = false;
+    }
+
+    const months = checked("package") ? 6 : 1;
+
+    const hours = Number(get("hours").value);
+
+    if (
+        checked("consult") &&
+        (!Number.isInteger(hours) ||
+         hours < 1 ||
+         hours > 999)
+    ) {
+        get("resultLines").textContent =
+            "Укажите целое количество часов от 1 до 999.";
+
+        get("total").textContent = "—";
+        get("copyButton").disabled = true;
+        get("shareButton").disabled = true;
+
+        calculationText = "";
+        return;
+    }
+
+    function addService(name, amount) {
+        rows.push({
+            name: name,
+            amount: amount
+        });
+
+        subtotal += amount;
+        serviceCount++;
+    }
+
+    if (checked("accounting")) {
+        addService(
+            "Управленческий учёт",
+            prices.accounting
+        );
+    }
+
+    if (checked("business")) {
+        addService(
+            "Бизнес-план",
+            prices.business
+        );
+    }
+
+    if (checked("report")) {
+        addService(
+            "Отчётность, " + months + " мес.",
+            prices.report * months
+        );
+    }
+
+    if (checked("calendar")) {
+        addService(
+            "Платёжный календарь, " + months + " мес.",
+            prices.calendar * months
+        );
+    }
+
+    if (checked("consult")) {
+        addService(
+            "Консультация, " + hours + " ч",
+            prices.consult * hours
+        );
+    }
+
+    if (serviceCount === 0) {
+
+        get("resultLines").textContent =
+            "Выберите хотя бы одну услугу.";
+
+        get("total").textContent = "—";
+        get("totalLabel").textContent = "Итого";
+
+        get("copyButton").disabled = true;
+        get("shareButton").disabled = true;
+
+        calculationText = "";
+        return;
+    }
+
+    get("copyButton").disabled = false;
+    get("shareButton").disabled = false;
+
+    // Наценка за срочность
+
+    const urgency = checked("urgent")
+        ? subtotal * URGENT_RATE
+        : 0;
+
+    if (urgency > 0) {
+        rows.push({
+            name: "Срочность +30%",
+            amount: urgency
+        });
+    }
+
+    // Выбор максимальной скидки
+
+    const discountRate = Math.max(
+        serviceCount >= 3 ? DISCOUNT_RATE : 0,
+        checked("package") ? PACKAGE_RATE : 0
+    );
+
+    const discount =
+        (subtotal + urgency) * discountRate;
+
+    if (discount > 0) {
+        rows.push({
+            name: "Скидка " +
+                Math.round(discountRate * 100) + "%",
+            amount: -discount
+        });
+    }
+
+    // Расчёт НДС
+
+    const amountWithoutVAT =
+        subtotal + urgency - discount;
+
+    const vat = checked("vat")
+        ? amountWithoutVAT * VAT_RATE
+        : 0;
+
+    if (checked("vat")) {
+        rows.push({
+            name: "НДС 22%",
+            amount: vat
+        });
+    }
+
+    const total = amountWithoutVAT + vat;
+
+    // Отображение расчёта
+
+    get("resultLines").innerHTML = rows.map(row => `
+        <div class="result-row
+            ${row.amount < 0 ? "discount" : ""}">
+            <span>${row.name}</span>
+            <strong>${money(row.amount)}</strong>
+        </div>
+    `).join("");
+
+    get("totalLabel").textContent = checked("vat")
+        ? "Итого с НДС"
+        : "Итого без НДС";
+
+    get("total").textContent = money(total);
+
+    // Формирование текста для отправки
+
+    calculationText =
+        "Здравствуйте.\n\n" +
+        "Прошу согласовать следующие услуги.\n\n" +
+
+        rows.map(row =>
+            row.name + " — " + money(row.amount)
+        ).join("\n") +
+
+        "\n\n" +
+        get("totalLabel").textContent +
+        " — " + money(total) +
+
+        "\n\nПрошу сообщить возможные сроки начала работы.";
+}
+
+// Копирование расчёта
+
+async function copyCalculation() {
+
+    try {
+        await navigator.clipboard.writeText(
+            calculationText
+        );
+
+        get("status").textContent =
+            "Расчёт скопирован. Его можно отправить в сообщении.";
+
+    } catch (error) {
+
+        const field = get("fallback");
+
+        field.hidden = false;
+        field.value = calculationText;
+
+        field.focus();
+        field.select();
+
+        get("status").textContent =
+            "Скопируйте выделенный текст.";
+    }
+}
+
+// Отправка через меню устройства
+
+async function shareCalculation() {
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share({
+                title: "Расчёт стоимости услуг",
+                text: calculationText
+            });
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+                await copyCalculation();
+            }
+        }
+
+    } else {
+        await copyCalculation();
+    }
+}
+
+get("calcForm").addEventListener(
+    "input",
+    calculate
+);
+
+get("copyButton").addEventListener(
+    "click",
+    copyCalculation
+);
+
+get("shareButton").addEventListener(
+    "click",
+    shareCalculation
+);
+
+if (!navigator.share) {
+    get("shareButton").hidden = true;
+}
+
+// Начальный расчёт
+
+calculate();
+
+</script>
+
+</body>
+</html>
